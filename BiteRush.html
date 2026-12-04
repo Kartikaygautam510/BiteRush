@@ -1,0 +1,1837 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiteRush - Food Delivery</title>
+
+    <style>
+        /* ================= GLOBAL CSS ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            background: #faf9f6;
+            color: #222;
+        }
+
+        :root {
+            --orange: #ff6b35;
+            --dark: #171714;
+            --light: #fff;
+            --gray: #777;
+            --border: #e9e6df;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 25px;
+            background: var(--orange);
+            color: white;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #df4e1c;
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: var(--orange);
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin-top: 10px;
+        }
+
+        /* ================= ANNOUNCEMENT ================= */
+
+        .announcement {
+            background: var(--orange);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* ================= NAVIGATION ================= */
+
+        header {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            min-height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .nav-button {
+            background: var(--orange);
+            color: white;
+            padding: 11px 22px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        /* ================= HERO SECTION ================= */
+
+        .hero {
+            padding: 85px 0;
+            background: linear-gradient(120deg, #fff3eb, #fffaf5);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text h1 {
+            font-size: 65px;
+            line-height: 1.05;
+            margin-bottom: 25px;
+            letter-spacing: -3px;
+        }
+
+        .hero-text h1 span {
+            color: var(--orange);
+        }
+
+        .hero-text p {
+            color: var(--gray);
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .hero-image {
+            min-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffe0ce;
+            border-radius: 50%;
+            font-size: 190px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+        }
+
+        /* ================= BENEFITS ================= */
+
+        .benefits {
+            background: white;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .benefit-icon {
+            font-size: 30px;
+            background: #fff0e9;
+            padding: 12px;
+            border-radius: 15px;
+        }
+
+        .benefit h3 {
+            font-size: 15px;
+        }
+
+        .benefit p {
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        /* ================= CATEGORIES ================= */
+
+        .categories {
+            padding: 85px 0;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 18px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 25px 12px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border-color: var(--orange);
+        }
+
+        .category-card .emoji {
+            font-size: 45px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .category-card h3 {
+            font-size: 15px;
+        }
+
+        /* ================= MENU ================= */
+
+        .menu {
+            padding: 30px 0 90px;
+        }
+
+        .menu-heading {
+            background: var(--dark);
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+            margin-bottom: 55px;
+        }
+
+        .menu-heading h2 {
+            font-size: 42px;
+        }
+
+        .menu-heading p {
+            color: #bbb;
+            margin-top: 12px;
+        }
+
+        .food-category {
+            margin-bottom: 70px;
+            scroll-margin-top: 110px;
+        }
+
+        .category-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .category-heading h2 {
+            font-size: 32px;
+        }
+
+        .category-heading a {
+            color: var(--orange);
+            font-weight: bold;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .food-image {
+            min-height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 90px;
+            background: linear-gradient(135deg, #ffe6d9, #ffd0b5);
+            position: relative;
+        }
+
+        .food-image.burger-bg {
+            background: linear-gradient(135deg, #fff0cf, #f4cb8c);
+        }
+
+        .food-image.pasta-bg {
+            background: linear-gradient(135deg, #f2e7ff, #d7c1f3);
+        }
+
+        .food-image.chinese-bg {
+            background: linear-gradient(135deg, #e5f3e4, #c1dfbc);
+        }
+
+        .food-image.dessert-bg {
+            background: linear-gradient(135deg, #ffe5ed, #f4c1d0);
+        }
+
+        .food-image.drink-bg {
+            background: linear-gradient(135deg, #e0f3f6, #b7dfe6);
+        }
+
+        .food-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: white;
+            color: var(--orange);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .food-info {
+            padding: 22px;
+        }
+
+        .food-info h3 {
+            font-size: 19px;
+            margin-bottom: 9px;
+        }
+
+        .food-info p {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 42px;
+        }
+
+        .food-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .order-link {
+            color: var(--orange);
+            font-weight: bold;
+        }
+
+        /* ================= SPECIAL OFFER ================= */
+
+        .offer {
+            padding: 20px 0 90px;
+        }
+
+        .offer-box {
+            background: var(--orange);
+            color: white;
+            border-radius: 25px;
+            padding: 55px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .offer-box h2 {
+            font-size: 48px;
+            line-height: 1.1;
+        }
+
+        .offer-box p {
+            margin: 15px 0 25px;
+            max-width: 430px;
+            color: #ffe8dc;
+        }
+
+        .offer-box .button {
+            background: white;
+            color: var(--orange);
+        }
+
+        .offer-emoji {
+            font-size: 150px;
+        }
+
+        /* ================= HOW IT WORKS ================= */
+
+        .how-it-works {
+            padding: 30px 0 90px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: #fff0e9;
+            color: var(--orange);
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .step h3 {
+            margin: 20px 0 10px;
+        }
+
+        .step p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* ================= REVIEWS ================= */
+
+        .reviews {
+            background: #f1efe9;
+            padding: 85px 0;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+        }
+
+        .stars {
+            color: #f5a623;
+            letter-spacing: 3px;
+        }
+
+        .review-card blockquote {
+            color: #555;
+            margin: 18px 0;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .reviewer {
+            font-weight: bold;
+        }
+
+        .reviewer small {
+            display: block;
+            color: var(--gray);
+            font-weight: normal;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact {
+            padding: 90px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-text h2 {
+            font-size: 42px;
+            line-height: 1.1;
+            margin: 12px 0 20px;
+        }
+
+        .contact-text p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .contact-detail {
+            margin-top: 25px;
+            font-weight: bold;
+        }
+
+        .contact-detail span {
+            color: var(--orange);
+            margin-right: 10px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+        }
+
+        .contact-form h3 {
+            margin-bottom: 22px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+            background: #fcfbf9;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* ================= FAQ ================= */
+
+        .faq {
+            padding: 10px 0 90px;
+        }
+
+        .faq-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .faq-item {
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .faq-item summary {
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .faq-item p {
+            color: var(--gray);
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding-top: 65px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 50px;
+        }
+
+        .footer-about p {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 18px;
+            line-height: 1.8;
+            max-width: 280px;
+        }
+
+        .footer-column h3 {
+            color: #ffd166;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #aaa;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #393932;
+            padding: 22px 0;
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media(max-width: 950px) {
+            .hero-content {
+                gap: 25px;
+            }
+
+            .hero-text h1 {
+                font-size: 52px;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .benefit-grid {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                width: 92%;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                padding: 15px 0;
+                gap: 15px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-button {
+                padding: 9px 14px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 55px 0;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 48px;
+            }
+
+            .hero-image {
+                min-height: 280px;
+                font-size: 120px;
+            }
+
+            .benefit-grid {
+                gap: 20px 10px;
+            }
+
+            .benefit-icon {
+                font-size: 22px;
+                padding: 9px;
+            }
+
+            .benefit h3 {
+                font-size: 12px;
+            }
+
+            .benefit p {
+                font-size: 10px;
+            }
+
+            .categories {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 29px;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-heading {
+                padding: 30px;
+            }
+
+            .menu-heading h2 {
+                font-size: 32px;
+            }
+
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .food-image {
+                min-height: 170px;
+            }
+
+            .offer-box {
+                padding: 35px 25px;
+                display: block;
+            }
+
+            .offer-box h2 {
+                font-size: 37px;
+            }
+
+            .offer-emoji {
+                display: block;
+                text-align: center;
+                font-size: 100px;
+                margin-top: 20px;
+            }
+
+            .steps,
+            .review-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .contact-text h2 {
+                font-size: 35px;
+            }
+
+            .contact-form {
+                padding: 22px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px 20px;
+            }
+
+            .footer-about {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media(max-width: 360px) {
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .category-heading h2 {
+                font-size: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement">
+        FREE DELIVERY on your first order above ₹299!
+        Use code RUSHFIRST
+    </div>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">
+                    Bite<span>Rush.</span>
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <a href="#menu" class="nav-button">Order Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+
+            <div class="hero-text">
+                <h1>
+                    Good Food.<br>
+                    Good Mood.<br>
+                    <span>Good Life.</span>
+                </h1>
+
+                <p>
+                    Discover delicious meals, amazing flavours and
+                    exciting food choices. BiteRush brings your
+                    favourite food directly to your doorstep.
+                </p>
+
+                <a href="#menu" class="button">Explore Menu →</a>
+            </div>
+
+            <div class="hero-image">
+                🍕
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+
+    <section class="benefits">
+        <div class="container benefit-grid">
+
+            <div class="benefit">
+                <div class="benefit-icon">🚴</div>
+                <div>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick doorstep delivery</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">🥗</div>
+                <div>
+                    <h3>Fresh Food</h3>
+                    <p>Fresh ingredients daily</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">👨‍🍳</div>
+                <div>
+                    <h3>Expert Chefs</h3>
+                    <p>Prepared with passion</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">💳</div>
+                <div>
+                    <h3>Easy Payment</h3>
+                    <p>Simple payment options</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+
+    <section class="categories" id="categories">
+        <div class="container">
+
+            <div class="section-title">
+                <span>EXPLORE OUR FOOD</span>
+                <h2>Popular Categories</h2>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="#pizza" class="category-card">
+                    <span class="emoji">🍕</span>
+                    <h3>Pizza</h3>
+                </a>
+
+                <a href="#burger" class="category-card">
+                    <span class="emoji">🍔</span>
+                    <h3>Burgers</h3>
+                </a>
+
+                <a href="#pasta" class="category-card">
+                    <span class="emoji">🍝</span>
+                    <h3>Pasta</h3>
+                </a>
+
+                <a href="#chinese" class="category-card">
+                    <span class="emoji">🥡</span>
+                    <h3>Chinese</h3>
+                </a>
+
+                <a href="#desserts" class="category-card">
+                    <span class="emoji">🍰</span>
+                    <h3>Desserts</h3>
+                </a>
+
+                <a href="#drinks" class="category-card">
+                    <span class="emoji">🥤</span>
+                    <h3>Drinks</h3>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOD MENU -->
+
+    <section class="menu" id="menu">
+        <div class="container">
+
+            <div class="menu-heading">
+                <h2>Our Delicious Menu</h2>
+                <p>
+                    Freshly prepared meals made to satisfy every craving.
+                </p>
+            </div>
+
+            <!-- PIZZA -->
+
+            <div class="food-category" id="pizza">
+                <div class="category-heading">
+                    <h2>🍕 Pizza</h2>
+                    <a href="#menu">Back to top ↑</a>
+                </div>
+
+                <div class="food-grid">
+
+                    <div class="food-card">
+                        <div class="food-image">
+                            <span class="food-tag">Bestseller</span>
+                            🍕
+                        </div>
+                        <div class="food-info">
+                            <h3>Margherita Pizza</h3>
+                            <p>Classic cheese pizza with tomato sauce and fresh basil.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹249</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image">
+                            <span class="food-tag">Popular</span>
+                            🍕
+                        </div>
+                        <div class="food-info">
+                            <h3>Farmhouse Pizza</h3>
+                            <p>Loaded with onion, capsicum, mushrooms and corn.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹329</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image">
+                            <span class="food-tag">Chef's Choice</span>
+                            🍕
+                        </div>
+                        <div class="food-info">
+                            <h3>Paneer Tikka Pizza</h3>
+                            <p>Delicious paneer tikka with creamy spicy sauce.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹359</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image">
+                            🍕
+                        </div>
+                        <div class="food-info">
+                            <h3>Mexican Wave Pizza</h3>
+                            <p>Jalapeños, beans, capsicum and spicy salsa.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹349</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image">
+                            🍕
+                        </div>
+                        <div class="food-info">
+                            <h3>Cheese Burst Pizza</h3>
+                            <p>Extra cheese with a crispy golden crust.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹379</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image">
+                            🍕
+                        </div>
+                        <div class="food-info">
+                            <h3>Double Cheese Pizza</h3>
+                            <p>A generous layer of mozzarella and cheddar.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹399</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BURGERS -->
+
+            <div class="food-category" id="burger">
+                <div class="category-heading">
+                    <h2>🍔 Burgers</h2>
+                    <a href="#menu">Back to top ↑</a>
+                </div>
+
+                <div class="food-grid">
+
+                    <div class="food-card">
+                        <div class="food-image burger-bg">🍔</div>
+                        <div class="food-info">
+                            <h3>Classic Veg Burger</h3>
+                            <p>Crispy vegetable patty with lettuce and house sauce.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹149</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image burger-bg">🍔</div>
+                        <div class="food-info">
+                            <h3>Paneer Crunch Burger</h3>
+                            <p>Crunchy paneer with fresh slaw and mint mayo.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹189</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image burger-bg">🍔</div>
+                        <div class="food-info">
+                            <h3>Aloo Tikki Burger</h3>
+                            <p>Spiced potato patty with tangy chutney.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹119</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image burger-bg">🍔</div>
+                        <div class="food-info">
+                            <h3>Cheese Blast Burger</h3>
+                            <p>Double cheese, grilled patty and creamy sauce.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹219</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image burger-bg">🍔</div>
+                        <div class="food-info">
+                            <h3>Spicy Mexican Burger</h3>
+                            <p>Fiery sauce, jalapeños and crunchy patty.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹199</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image burger-bg">🍔</div>
+                        <div class="food-info">
+                            <h3>Mushroom Melt Burger</h3>
+                            <p>Juicy mushrooms, cheese and toasted bun.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹209</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PASTA -->
+
+            <div class="food-category" id="pasta">
+                <div class="category-heading">
+                    <h2>🍝 Pasta</h2>
+                    <a href="#menu">Back to top ↑</a>
+                </div>
+
+                <div class="food-grid">
+
+                    <div class="food-card">
+                        <div class="food-image pasta-bg">🍝</div>
+                        <div class="food-info">
+                            <h3>Creamy Alfredo Pasta</h3>
+                            <p>Penne tossed in a rich and silky white sauce.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹279</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image pasta-bg">🍝</div>
+                        <div class="food-info">
+                            <h3>Arrabbiata Pasta</h3>
+                            <p>Tomato, garlic and chilli in a bold red sauce.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹259</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image pasta-bg">🍝</div>
+                        <div class="food-info">
+                            <h3>Pink Sauce Pasta</h3>
+                            <p>A delicious blend of creamy and tangy sauces.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹289</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image pasta-bg">🍝</div>
+                        <div class="food-info">
+                            <h3>Pesto Penne</h3>
+                            <p>Basil pesto, herbs and a delicious cheese topping.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹299</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image pasta-bg">🍝</div>
+                        <div class="food-info">
+                            <h3>Cheese Macaroni</h3>
+                            <p>Comforting macaroni baked with rich cheese.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹269</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image pasta-bg">🍝</div>
+                        <div class="food-info">
+                            <h3>Veggie Lasagna</h3>
+                            <p>Layered pasta, vegetables and creamy sauce.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹319</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CHINESE -->
+
+            <div class="food-category" id="chinese">
+                <div class="category-heading">
+                    <h2>🥡 Chinese</h2>
+                    <a href="#menu">Back to top ↑</a>
+                </div>
+
+                <div class="food-grid">
+
+                    <div class="food-card">
+                        <div class="food-image chinese-bg">🍜</div>
+                        <div class="food-info">
+                            <h3>Veg Hakka Noodles</h3>
+                            <p>Wok-tossed noodles with crunchy vegetables.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹199</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image chinese-bg">🍚</div>
+                        <div class="food-info">
+                            <h3>Schezwan Fried Rice</h3>
+                            <p>Smoky rice tossed in spicy Schezwan sauce.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹219</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image chinese-bg">🥢</div>
+                        <div class="food-info">
+                            <h3>Chilli Paneer</h3>
+                            <p>Paneer cubes tossed with peppers and sauces.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹249</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image chinese-bg">🥢</div>
+                        <div class="food-info">
+                            <h3>Veg Manchurian</h3>
+                            <p>Crispy vegetable balls in tangy gravy.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹229</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image chinese-bg">🥠</div>
+                        <div class="food-info">
+                            <h3>Spring Rolls</h3>
+                            <p>Golden rolls filled with seasoned vegetables.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹179</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image chinese-bg">🍜</div>
+                        <div class="food-info">
+                            <h3>Triple Schezwan Rice</h3>
+                            <p>Rice, noodles and spicy sauce in one bowl.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹269</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- DESSERTS -->
+
+            <div class="food-category" id="desserts">
+                <div class="category-heading">
+                    <h2>🍰 Desserts</h2>
+                    <a href="#menu">Back to top ↑</a>
+                </div>
+
+                <div class="food-grid">
+
+                    <div class="food-card">
+                        <div class="food-image dessert-bg">🍫</div>
+                        <div class="food-info">
+                            <h3>Chocolate Brownie</h3>
+                            <p>Warm, fudgy brownie with chocolate chunks.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹129</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image dessert-bg">🧁</div>
+                        <div class="food-info">
+                            <h3>Choco Lava Cake</h3>
+                            <p>Soft cake with molten chocolate inside.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹149</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image dessert-bg">🍮</div>
+                        <div class="food-info">
+                            <h3>Gulab Jamun</h3>
+                            <p>Soft milk dumplings in fragrant sugar syrup.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹99</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image dessert-bg">🍰</div>
+                        <div class="food-info">
+                            <h3>Strawberry Cheesecake</h3>
+                            <p>Creamy cheesecake with strawberry topping.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹189</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image dessert-bg">🍨</div>
+                        <div class="food-info">
+                            <h3>Vanilla Sundae</h3>
+                            <p>Vanilla ice cream with chocolate drizzle.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹119</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image dessert-bg">🍰</div>
+                        <div class="food-info">
+                            <h3>Red Velvet Pastry</h3>
+                            <p>Soft red velvet layers with cream frosting.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹159</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- DRINKS -->
+
+            <div class="food-category" id="drinks">
+                <div class="category-heading">
+                    <h2>🥤 Drinks</h2>
+                    <a href="#menu">Back to top ↑</a>
+                </div>
+
+                <div class="food-grid">
+
+                    <div class="food-card">
+                        <div class="food-image drink-bg">🥤</div>
+                        <div class="food-info">
+                            <h3>Fresh Lime Soda</h3>
+                            <p>Refreshing lime with a sparkling finish.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹89</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image drink-bg">🧋</div>
+                        <div class="food-info">
+                            <h3>Cold Coffee</h3>
+                            <p>Chilled coffee blended until smooth and creamy.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹139</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image drink-bg">🥭</div>
+                        <div class="food-info">
+                            <h3>Mango Smoothie</h3>
+                            <p>Thick mango smoothie made for sunny days.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹159</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image drink-bg">🍹</div>
+                        <div class="food-info">
+                            <h3>Mint Mojito</h3>
+                            <p>Mint, lime and fizz for a cool refresh.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹129</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image drink-bg">🥛</div>
+                        <div class="food-info">
+                            <h3>Chocolate Shake</h3>
+                            <p>Rich chocolate shake topped with cocoa.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹169</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="food-card">
+                        <div class="food-image drink-bg">🥛</div>
+                        <div class="food-info">
+                            <h3>Masala Chaas</h3>
+                            <p>Traditional spiced buttermilk, served chilled.</p>
+                            <div class="food-bottom">
+                                <span class="price">₹69</span>
+                                <a href="#order" class="order-link">Order →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SPECIAL OFFER -->
+
+    <section class="offer">
+        <div class="container">
+            <div class="offer-box">
+                <div>
+                    <h2>Big Cravings.<br>Small Prices.</h2>
+                    <p>
+                        Enjoy exciting deals and special discounts
+                        on your favourite meals.
+                    </p>
+                    <a href="#order" class="button">Get Your Offer →</a>
+                </div>
+
+                <div class="offer-emoji">🍔</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-it-works" id="about">
+        <div class="container">
+
+            <div class="section-title">
+                <span>ORDER IN THREE EASY STEPS</span>
+                <h2>How It Works</h2>
+            </div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <h3>Choose Your Food</h3>
+                    <p>
+                        Explore our delicious menu and choose
+                        your favourite dishes.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <h3>Place Your Order</h3>
+                    <p>
+                        Fill in your details and tell us what
+                        you would like to enjoy.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <h3>Enjoy Your Meal</h3>
+                    <p>
+                        Relax and enjoy delicious food with
+                        your family and friends.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+
+    <section class="reviews">
+        <div class="container">
+
+            <div class="section-title">
+                <span>WHAT OUR CUSTOMERS SAY</span>
+                <h2>Customer Reviews</h2>
+            </div>
+
+            <div class="review-grid">
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>
+                        "The food was amazing and arrived fresh.
+                        The paneer burger is my new favourite!"
+                    </blockquote>
+                    <div class="reviewer">
+                        Priya Sharma
+                        <small>Happy Customer</small>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>
+                        "Great variety, wonderful taste and
+                        a really enjoyable food experience."
+                    </blockquote>
+                    <div class="reviewer">
+                        Rahul Verma
+                        <small>Food Lover</small>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>
+                        "I love the desserts and cold coffee.
+                        Everything tastes fresh and delicious."
+                    </blockquote>
+                    <div class="reviewer">
+                        Ananya Gupta
+                        <small>Regular Customer</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact" id="contact">
+        <div class="container contact-grid">
+
+            <div class="contact-text">
+                <span class="section-title">
+                    <span>GET IN TOUCH</span>
+                </span>
+
+                <h2>Let's Make Your Next Meal Special.</h2>
+
+                <p>
+                    Have a question or suggestion? We would love
+                    to hear from you. Send us a message and
+                    our team will be happy to help.
+                </p>
+
+                <div class="contact-detail">
+                    <span>📍</span> New Delhi, India
+                </div>
+
+                <div class="contact-detail">
+                    <span>✉️</span> hello@biterush.example
+                </div>
+
+                <div class="contact-detail">
+                    <span>☎️</span> +91 98765 43210
+                </div>
+            </div>
+
+            <form class="contact-form"
+                  action="mailto:hello@biterush.example"
+                  method="post"
+                  enctype="text/plain">
+
+                <h3>Send Us A Message</h3>
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name"
+                           name="name"
+                           placeholder="Enter your name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                           name="phone"
+                           placeholder="Enter your phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message"
+                              name="message"
+                              placeholder="Write your message here..."></textarea>
+                </div>
+
+                <button type="submit" class="button">
+                    Send Message →
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="faq">
+        <div class="container">
+
+            <div class="section-title">
+                <span>NEED SOME HELP?</span>
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+
+                <details class="faq-item">
+                    <summary>Does BiteRush offer vegetarian food?</summary>
+                    <p>
+                        Yes! Our sample menu includes vegetarian pizzas,
+                        burgers, pasta, Chinese food, desserts and drinks.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I order multiple food items?</summary>
+                    <p>
+                        Yes. Mention all the dishes you want in the
+                        enquiry form. A live shopping cart would need
+                        JavaScript or a back-end.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Does BiteRush accept online payments?</summary>
+                    <p>
+                        This is an HTML and CSS demonstration project.
+                        Online payments require a secure payment gateway.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I contact BiteRush for help?</summary>
+                    <p>
+                        Yes. Use the contact form or the sample contact
+                        information displayed on this page.
+                    </p>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+                    <a href="#home" class="logo">
+                        Bite<span>Rush.</span>
+                    </a>
+
+                    <p>
+                        Bringing people together, one delicious meal
+                        at a time. Fresh flavours, happy moments
+                        and food worth sharing.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <a href="#home">Home</a>
+                    <a href="#categories">Categories</a>
+                    <a href="#menu">Our Menu</a>
+                    <a href="#about">About Us</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Our Menu</h3>
+                    <a href="#pizza">Pizza</a>
+                    <a href="#burger">Burgers</a>
+                    <a href="#pasta">Pasta</a>
+                    <a href="#chinese">Chinese</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <a href="#contact">Contact Us</a>
+                    <a href="#contact">Customer Support</a>
+                    <a href="#order">Place Enquiry</a>
+                    <a href="#home">Back To Top</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 BiteRush. All Rights Reserved.</p>
+                <p>Made with ♥ for food lovers.</p>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>
